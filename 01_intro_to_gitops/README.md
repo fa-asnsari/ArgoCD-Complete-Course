@@ -338,6 +338,4 @@ Enabling one does not automatically enable the others.
 **In short:** GitOps reduces manual errors, improves security, and ensures production always matches Git.
 
 ---
-=======
-# ArgoCD-Complete-Course
->>>>>>> d6923888b4638c328d86651ebad256c2c9d6e67f
+
