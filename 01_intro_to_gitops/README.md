@@ -180,7 +180,7 @@ Official documentation: <https://argo-cd.readthedocs.io/>
 
 ## 1.6 Argo CD architecture
 
-<img src="./argocd-arc.jpg" width="100%" />
+<img src="./argocd-arc.jpg" />
 
 Argo CD consists of several major components:
 
