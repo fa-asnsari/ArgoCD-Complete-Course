@@ -3,10 +3,12 @@ kind: Application
 metadata:
   name: nginx-dev
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   source:
-    repoURL: https://github.com/<your-username>/argocd-demos.git
+    repoURL: https://github.com/fa-asnsari/argocd-demos.git
     targetRevision: main
     path: ui_approach/nginx        # Path to nginx manifests
   destination:

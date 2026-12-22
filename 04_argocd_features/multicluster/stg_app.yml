@@ -3,16 +3,20 @@ kind: Application
 metadata:
   name: apache-stg
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   source:
-    repoURL: https://github.com/<your-username>/argocd-demos.git
+    repoURL: https://github.com/fa-asnsari/argocd-demos.git
     targetRevision: main
     path: cli_approach/apache      # Path to apache manifests
   destination:
-    server: <argocd-cluster-server-url>  # from `argocd cluster list`
-    namespace: default
+    server: https://kind-k8s-cluster-control-plane:6443  # from `argocd cluster list`
+    namespace: staging
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

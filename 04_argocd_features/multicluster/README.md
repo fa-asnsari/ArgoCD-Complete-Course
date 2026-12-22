@@ -10,7 +10,7 @@ And we will use like:
 - **in-cluster** → Dev cluster (we will deploy nginx app here)
 - **argocd-cluster** → Staging cluster (we will deploy apache app here)
 - **prod-kind** → Production cluster (we will deploy Online-shop here)
-
+kub 
 ---
 
 ## Theory
