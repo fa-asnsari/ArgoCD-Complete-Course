@@ -39,14 +39,17 @@ Use [root_app.yml](root_app.yml)
 
 Replace `<your-username>` with your GitHub username.
 
-Replace `<argocd_cluster_server_url>` with your ArgoCD added cluster server URL, you can retrive it using command `argocd cluster list`
+Replace `<argocd_cluster_server_url>` with your ArgoCD added cluster server URL, you can retrive it using command `argocd cluster list`.
+
 **Cascade deletion finalizer (resources-finalizer.argocd.argoproj.io)**
+
 This finalizer tells Argo CD to delete all the resources the application manages before the Application object itself goes away.
 
+```
 metadata:
   finalizers:
     - resources-finalizer.argocd.argoproj.io
-
+```
 ## Why we use it
 Without the finalizer, deleting an Application removes only the Application CR (the Argo CD definition). The Deployments, Services, ConfigMaps and other resources it deployed stay in the cluster as orphans, and nothing manages them any more.
 
