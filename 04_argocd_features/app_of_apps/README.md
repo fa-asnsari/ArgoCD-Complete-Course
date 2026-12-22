@@ -50,10 +50,10 @@ metadata:
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 ```
-## Why we use it
+#### Why we use it
 Without the finalizer, deleting an Application removes only the Application CR (the Argo CD definition). The Deployments, Services, ConfigMaps and other resources it deployed stay in the cluster as orphans, and nothing manages them any more.
 
-## When not to use it
+#### When not to use it
 Leave it off when deleting the Application must not remove the running workloads, for example:
 
 - Migrating an app from one Argo CD instance to another.
