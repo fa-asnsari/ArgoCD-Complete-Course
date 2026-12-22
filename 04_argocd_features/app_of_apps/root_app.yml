@@ -1,18 +1,25 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: root-app                # Root application name
-  namespace: argocd             # Always in ArgoCD namespace
+  name: root-app
+  namespace: argocd
+  finalizers:   
+    - resources-finalizer.argocd.argoproj.io
+
 spec:
-  project: default              # Can also assign to a Project if needed
+  project: default 
   source:
-    repoURL: https://github.com/<your-username>/argocd-demos.git   # Repo containing child apps
-    targetRevision: main        # Git branch to track
-    path: app_of_apps/apps   # Path where child app manifests are stored
+    repoURL: https://github.com/fa-asnsari/argocd-demos.git
+    targetRevision: main
+    path: app_of_apps/apps
+  
   destination:
-    server: <argocd_cluster_server_url>  # Deploying inside the same cluster
-    namespace: argocd             # Applications (CRDs) must live in argocd namespace
+    server: https://kubernetes.default.svc
+    namespace: demo 
+
   syncPolicy:
     automated:
-      prune: true                 # Prune removed child apps
-      selfHeal: true              # Auto-fix drift
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=truels
