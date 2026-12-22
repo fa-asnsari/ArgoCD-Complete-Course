@@ -91,6 +91,13 @@ argocd cluster add kind-argocd-cluster --name argocd-cluster --insecure
 argocd cluster add kind-prod-kind --name prod-cluster --insecure
 ```
 
+If if we did't mention networking part in **kind_config.yml**, then we need add cluster like.
+
+```bash
+argocd cluster add kind-argocd-cluster --name argocd-cluster --insecure --cluster-endpoint kube-public
+argocd cluster add kind-prod-kind --name prod-cluster --insecure --cluster-endpoint kube-public
+```
+
 Verify:
 
 ```bash
