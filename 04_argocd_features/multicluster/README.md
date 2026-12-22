@@ -34,7 +34,7 @@ And we will use like:
 - `argocd` CLI installed and logged in.
 - `kubectl` CLI installed and configured.
 
-> Follow this guide to set up ArgoCD: [ArgoCD Setup & Installation](../../03_setup_installation/README.md) 
+> Follow this guide to set up ArgoCD: [ArgoCD Setup & Installation](../../02_setup_installation/README.md) 
 
 ### 1. Create Prod Cluster
 
