@@ -55,8 +55,9 @@ This will scan repo directories and auto-create apps for each folder found.
 
 **cluster_generator.yml** :
 
-Use: [cluster_generator.yml](cluster_generator.yml)
-
+Use: [cluster_appset1.yml](cluster_appset1.yml)
+OR
+Use: [cluster_appset2.yml](cluster_appset2.yml)
 > Replace `<your-username>` with your GitHub username.
 
 This will deploy **chai-app** into **all clusters** registered in ArgoCD.
@@ -190,6 +191,12 @@ For now, we will use `in-cluster` and `argocd-cluster`(Where ArgoCD is deployed)
     argocd cluster add kind-argocd-cluster 
     ```
 
+    OR we can add lable as well with already created cluster and check them as well
+    ```bash
+    argocd cluster set <cluster-name> --label environment=demo
+    kubectl get secrets -n argocd -l argocd.argoproj.io/secret-type=cluster --show-labels
+    ```
+
     > Note: You can add any other cluster too.
 
 3. Verify in ArgoCD Server:
@@ -201,7 +208,12 @@ For now, we will use `in-cluster` and `argocd-cluster`(Where ArgoCD is deployed)
 1. Apply `cluster_generator` ApplicationSet manifests:
 
     ```bash
-    kubectl apply -f cluster_generator.yml -n argocd
+    cd cluster_generator
+    kubectl apply -f cluster_appset1.yml -n argocd
+
+    OR
+
+    kubectl apply -f cluster_appset2.yml -n argocd
     ```
 
     Run `argocd appset list`:

@@ -14,9 +14,9 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/<your-username>/argocd-demos.git
+        repoURL: https://github.com/fa-asnsari/argocd-demos.git
         targetRevision: main
-        path: applicationsets/chai-app    # same app deployed to all clusters
+        path: online_shop_app/online_shop    # same app deployed to all clusters
       destination:
         # destination.server will be filled with '{{server}}' for each cluster entry generated
         server: '{{server}}'
@@ -25,6 +25,8 @@ spec:
         automated:
           prune: true
           selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
 
 # Notes:
 # - After applying this ApplicationSet ArgoCD will create one Application per cluster it knows about.

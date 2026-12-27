@@ -22,7 +22,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/<your-username>/argocd-demos.git
+        repoURL: https://github.com/fa-asnsari/argocd-demos.git
         targetRevision: main
         path: '{{path}}'                # resolved from element
       destination:
@@ -32,3 +32,5 @@ spec:
         automated:
           prune: true
           selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

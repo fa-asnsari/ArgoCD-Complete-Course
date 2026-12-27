@@ -7,7 +7,7 @@ spec:
   # Git generator scans the repo and generates an Application for each matching directory
   generators:
     - git:
-        repoURL: https://github.com/<your-username>/argocd-demos.git
+        repoURL: https://github.com/fa-asnsari/argocd-demos.git
         revision: main
         # 'directories' accepts globs; each matched path becomes an entry
         directories:
@@ -19,7 +19,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/<your-username>/argocd-demos.git
+        repoURL: https://github.com/fa-asnsari/argocd-demos.git
         targetRevision: main
         path: '{{path}}'            # 'path' is the full matched path (e.g., 'git_generator/apache')
       destination:
@@ -29,6 +29,8 @@ spec:
         automated:
           prune: true
           selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
 
 # Notes:
 # - This is ideal for monorepos or where each app lives in its own folder.

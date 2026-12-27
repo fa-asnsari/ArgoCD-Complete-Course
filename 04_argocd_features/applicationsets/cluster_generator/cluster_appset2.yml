@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1 
+kind: ApplicationSet
+metadata:
+  name: demo-cluster 
+  namespace: argocd 
+spec:
+  goTemplate: true 
+  generators:
+  - clusters:
+      selector:
+        matchLabels:
+          environment: demo # If a cluster is already registered, only add the label: argocd cluster set <clustername> --label environment=demo
+                            # check the labesl : kubectl get secrets -n argocd -l argocd.argoproj.io/secret-type=cluster --show-labels
+  template:
+    metadata:
+      name: 'app-{{.name}}'
+    spec:
+      project: default 
+      source:
+        repoURL: https://github.com/fa-asnsari/argocd-demos.git 
+        targetRevision: main
+        path: online_shop_app/online_shop
+      destination:
+        server: '{{.server}}'
+        namespace: demo 
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
